@@ -1,0 +1,141 @@
+Welcome to the crazy_layer wiki!
+Welcome to the layer7-ca project!
+
+##all return result ended with '@'
+
+#API
+
+1. key = 개인 식별 고유 번호
+2. id= 방 식별 고유 번호
+3. bu_key = 물방울 식별 고유 번호
+4. pr_key = 아이템 식별 고유 번호
+5. itype = 아이템 종류
+
+<pre><code>
+usage : server/register.php
+method : post
+
+data : id=( );pw=( );nickname=( );
+return : 1 or 0 (success, failure)
+================================
+usage : server/login.php
+method : post
+
+data : id=( );pw=( );
+return : key=( )-nickname=( ) or 0
+================================
+usage : server/room.php
+method : post
+
+data : type=list
+return : id=( )-pw=( )-owner=( )-max=( )-now=( )-started=( );... #pw 는 1 or 0 으로 비밀방인지 체크
+
+data : type=join;id=( );key=( );nickname=( );pw=( ); #pw는 선택
+return : 1 or 0
+
+data : type=leave;id=( );key=( );nickname=( );
+return : 1 or 0
+
+data : type=create;max=( );owner=( );pw=( ); #pw는 선택
+return : id=( ) or 0
+
+data : type=destroy;id=( ); #방 인원이 전부 나갈때 호출
+return : 1 or 0
+
+data : type=user_list;id=( );
+return : nickname=( );...
+================================
+usage : server/character.php?
+method : post
+
+data : type=create;id=( );key=( );x=( );y=( );power=( );
+return 1 or 0
+
+data : type=list;id=( );
+return : key=( )-lived=( )-x=( )-y=( )-power=( )-vehicle=( )-bubbled=( );
+
+data : type=update;id=( );key=( );x=( );y=( );power=( );vehicle=( );bubbled=( );lived=( ); #vehicle 코드 정의 필요
+return : 1 or 0
+================================
+server/item.php?
+method : post
+
+data : type=create;id=( );x=( );y=( );itype=( );
+return : pr_key=( ) or 0
+
+data : type=list;id=( );
+return : pr_key=( )-x=( )-y=( )-itype=( )-ate=( );
+
+data : type=update;pr_key=( );ate=( );
+return : 1 or 0
+================================
+server/bubble.php?room_id=( )
+method : post
+
+data : type=create;id=( );x=( );y=( )
+return : bu_key=( ) or 0
+
+data : type=list;id=( );
+return : bu_key=( )-x=( )-y=( )-lived=( );
+
+data : type=update;bu_key( );lived=( );
+return : 1 or 0
+</code></pre>
+
+#SQL
+###ca2016
+
+```sql
+CREATE TABLE `user`(
+`key` INTEGER NOT NULL AUTO_INCREMENT,
+`id` VARCHAR(32) NOT NULL,
+`pw` VARCHAR(32) NOT NULL,
+`nick_name` VARCHAR(32) NOT NULL,
+PRIMARY KEY (`key`)
+)ENGINE=InnoDB;
+
+CREATE TABLE `character`(
+`key` INTEGER NOT NULL,
+`id` INTEGER NOT NULL,
+`x` INTEGER NOT NULL,
+`y` INTEGER NOT NULL,
+`power` INTEGER NOT NULL,
+`vehicle` INTEGER NOT NULL,
+`bubbled` BOOL NOT NULL,
+`lived` BOOL NOT NULL
+)ENGINE=InnoDB;
+
+CREATE TABLE `item`(
+`pr_key` INTEGER NOT NULL AUTO_INCREMENT,
+`id` INTEGER NOT NULL,
+`x` INTEGER NOT NULL,
+`y` INTEGER NOT NULL,
+`itype` INTEGER NOT NULL,
+`ate` BOOL NOT NULL,
+PRIMARY KEY (`pr_key`)
+)ENGINE=InnoDB;
+
+CREATE TABLE `bubble`(
+`bu_key` INTEGER NOT NULL AUTO_INCREMENT,
+`id` INTEGER NOT NULL,
+`x` INTEGER NOT NULL,
+`y` INTEGER NOT NULL,
+`lived` BOOL NOT NULL,
+PRIMARY KEY (`bu_key`)
+)ENGINE=InnoDB;
+
+CREATE TABLE `room`(
+`id` INTEGER NOT NULL AUTO_INCREMENT,
+`pw` VARCHAR(32),
+`owner` VARCHAR(32) NOT NULL,
+`max` INTEGER NOT NULL,
+`now` INTEGER NOT NULL,
+`started` BOOL NOT NULL,
+PRIMARY KEY (`id`)
+)ENGINE=InnoDB;
+
+###rooms
+CREATE TABLE `room_{room_id}`(
+`key` INTEGER NOT NULL
+)ENGINE=InnoDB;
+```
