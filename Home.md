@@ -28,7 +28,7 @@ usage : server/room.php
 method : post
 
 data : type=list
-return : id=( )-pw=( )-owner_key=( )-max=( )-now=( )-started=( );... #pw 는 1 or 0 으로 비밀방인지 체크
+return : id=( )-pw=( )-owner_nickname=( )-max=( )-now=( )-started=( );... #pw 는 1 or 0 으로 비밀방인지 체크
 
 data : type=join;id=( );key=( );nickname=( );pw=( ); #pw는 선택
 return : 1 or 0
@@ -138,4 +138,12 @@ PRIMARY KEY (`id`)
 CREATE TABLE `room_{room_id}`(
 `key` INTEGER NOT NULL
 )ENGINE=InnoDB;
+```
+
+```SQL
+drop table `room`;
+drop table `character`;
+drop table `user`;
+drop table `bubble`;
+drop table `item`;
 ```
