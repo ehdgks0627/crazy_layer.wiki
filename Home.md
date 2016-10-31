@@ -28,7 +28,7 @@ usage : server/room.php
 method : post
 
 data : type=list
-return : id=( )-pw=( )-owner_nickname=( )-max=( )-now=( )-started=( );... #pw 는 1 or 0 으로 비밀방인지 체크
+return : id=( )-pw=( )-title=( )-owner_nickname=( )-max=( )-now=( )-started=( );... #pw 는 1 or 0 으로 비밀방인지 체크
 
 data : type=join;id=( );key=( );nickname=( );pw=( ); #pw는 선택
 return : 1 or 0
@@ -36,7 +36,7 @@ return : 1 or 0
 data : type=leave;id=( );key=( );nickname=( );
 return : 1 or 0
 
-data : type=create;max=( );owner_key=( );pw=( ); #pw는 선택
+data : type=create;max=( );owner_key=( );title=( );pw=( ); #pw는 선택
 return : id=( ) or 0
 
 data : type=destroy;id=( ); #방 인원이 전부 나갈때 호출
@@ -127,6 +127,7 @@ PRIMARY KEY (`bu_key`)
 CREATE TABLE `room`(
 `id` INTEGER NOT NULL AUTO_INCREMENT,
 `pw` VARCHAR(32),
+`title` VARCHAR(128) NOT NULL,
 `owner_key` INTEGER NOT NULL,
 `max` INTEGER NOT NULL,
 `now` INTEGER NOT NULL,
